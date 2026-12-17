@@ -107,10 +107,15 @@
 
 ---
 
-## 7. 목표 조율 루틴 (일간 · 주간 · 월간 · 분기 · 연간)
+## 7. 목표 조율 · 업무 마감 · 일기 & 자기이해 루틴 (Paseo Schedules)
 
-- **일간 (`goals/daily/YYYY-MM-DD.md`)**: 주간 목표와 `DASHBOARD.md`를 보고 오늘의 Top 3와 시간 배분을 잡는다.
-- **주간 (`goals/weekly/YYYY-Www.md`)**: 지난 주 완료/미완료 점검 + `Ah` MCP로 이번 주 읽은 논문 요약 + 다음 주 우선순위 확정.
-- **월간 (`goals/monthly/YYYY-MM.md`)**: 분기 OKR 대비 진척률 점검, 병목 제거, 보류/중단 결정.
-- **분기 (`goals/quarterly/YYYY-Qq.md`)**: 영역별(업무/개인/학습·논문) 3~5개 핵심 결과(KR) 설정.
-- **연간 (`goals/annual/YYYY.md`)**: 올해의 북극성 목표와 원칙 유지.
+| 스케줄 | 주기 (`Asia/Seoul`) | 수행 내용 & 산출물 |
+|---|---|---|
+| `hq-daily-briefing` | 평일 08:30 | 어제 업무 마감(`~/work-hub/daily-logs/`) + 주간 목표 확인 → `goals/daily/YYYY-MM-DD.md` 초안 & 오늘 Top 3 리마인드 |
+| `hq-work-eod-wrapup` | 평일 18:30 | 오늘 업무 대화·제안서·칸반 정리 → `~/work-hub/daily-logs/YYYY-MM-DD.md` 작성 + **내일 가장 먼저 할 일 Top 3** 확정 |
+| `hq-daily-journal` | 매일 22:00 | 4개 허브 Paseo 대화 기반 하루 일기(`journal/daily/YYYY-MM-DD.md`) + 감정/에너지 신호 분석 + `recovery-playbook.md` 기반 회복 한 줄 |
+| `hq-idea-bank-harvest` | 매일 22:30 | 4개 허브 채팅 + `Ah` 메모 → `ideas/threads/` 줄기·가지 자동 수확 |
+| `hq-weekly-review` | 일요일 20:00 | 주간 목표 회고 + `journal/weekly/YYYY-Www.md` **주간 나 요약 보고서** + 감정 회복 점검 + `Ah` 이번 주 논문 요약 + **다음 주 주간/일간 계획 세팅 & 리마인드** |
+| `hq-monthly-review` | 매월 28일 20:00 | 월말 목표 점검 + `journal/monthly/YYYY-MM.md` **월간 나 요약 보고서** + `recovery-playbook.md` 업데이트 + **다음 달 계획 세팅 & 리마인드** |
+| `hq-quarterly-review` | 3·6·9·12월 28일 20:30 | 분기말 OKR 결산 + **다음 분기 OKR 계획 세팅 & 리마인드** |
+| `hq-yearly-review` | 매년 12월 29일 20:00 | 연말 총결산 + `journal/yearly/YYYY.md` **올해의 나 요약 보고서** + 성장/감정 회고 + **내년 연간 목표 세팅 & 리마인드** |

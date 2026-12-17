@@ -79,8 +79,8 @@ function collectPaseoChats(sinceIso) {
     const title = ag.title ?? ag.name ?? "";
     const cwd = ag.cwd ?? ag.workingDirectory ?? "";
     if (!id) continue;
-    // 아이디어 뱅크 수확 에이전트 자신은 자기-재귀 방지를 위해 제외
-    if (/idea-bank|아이디어\s*뱅크/i.test(title)) continue;
+    // 자동 수확·일기·리뷰 스케줄 에이전트 자신은 자기-재귀 방지를 위해 제외
+    if (/idea-bank|아이디어\s*뱅크|daily-journal|하루\s*일기|eod-wrapup|업무\s*마감|weekly-review|monthly-review|quarterly-review|yearly-review|daily-briefing/i.test(title)) continue;
     const hub = matchHub(cwd);
     if (!hub) continue;
 
