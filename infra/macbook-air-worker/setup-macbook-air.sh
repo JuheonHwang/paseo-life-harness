@@ -47,6 +47,8 @@ cat > "$PLIST_PATH" <<EOF
     <key>MACMINI_TS_IP</key>
     <string>${MACMINI_TS_IP}</string>
   </dict>
+  <key>AbandonProcessGroup</key>
+  <true/>
   <key>StartInterval</key>
   <integer>30</integer>
   <key>RunAtLoad</key>

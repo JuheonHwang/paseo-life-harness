@@ -33,7 +33,7 @@ is_at_home_lan() {
     return 1
   fi
   local ping_out
-  ping_out="$("$TAILSCALE_BIN" ping --c 1 --timeout 2s "$MACMINI_TS_IP" 2>/dev/null || true)"
+  ping_out="$("$TAILSCALE_BIN" ping --c 1 --timeout 4s "$MACMINI_TS_IP" 2>&1 || true)"
   echo "$ping_out" | grep -qE 'via (192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)'
 }
 
