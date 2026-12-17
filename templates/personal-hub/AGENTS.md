@@ -13,3 +13,4 @@
    - `mattskill` (`/grill-me`, `/to-spec`)로 과도한 스코프를 잘라내고, `p-stack` (`/poteto-mode`)으로 깔끔하게 구현
    - 단순 구현은 `fast-hydrogen`/`fast-terra`, 중간 난이도는 `medium-sol`/`main-neon`, 막히면 `blocker-astra`
 4. **실험 로그 & 완료 처리**: 진행 중 배운 점·결정은 `projects/<slug>/devlog.md`에 남기고, 마무리되면 `showcase/`에 회고 정리 + `~/hq/DASHBOARD.md` 갱신
+5. **논문 연동 (`Ah` MCP)**: 아이디어/기술 조사 중 관련 논문이 나오면 먼저 `paper-observatory`의 `search_library`/`paper_brief`로 기존 서재를 조회하고, 새 논문이면 **"이 논문을 Ah 서재에 추가할까요?"**라고 확인한 뒤 승인 시 `capture_paper` 호출 + 해당 `brief.md`의 `영감/관련 논문 (Ah)` 항목 또는 `ideas/BACKLOG.md`에 링크를 남긴다.
