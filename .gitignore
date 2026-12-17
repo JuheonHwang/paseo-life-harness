@@ -4,6 +4,7 @@
 *.local
 *.key
 secrets/
+profile/
 logs/
 tmp/
 infra/litellm/config.yaml
