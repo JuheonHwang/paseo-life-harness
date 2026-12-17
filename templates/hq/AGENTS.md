@@ -34,23 +34,37 @@
 
 ---
 
-## 3. 모델 라우팅 & Paseo 위임 규칙
+## 3. 모델 라우팅 & Paseo 위임 규칙 (9개 프로필)
 
 서브에이전트를 띄울 때는 반드시 Paseo `list_profiles`를 먼저 확인하고, 작업 난이도와 성격에 따라 아래 프로필로 위임한다.
 
 | 프로필 | 프로바이더 / 모델 | 사용 기준 |
 |---|---|---|
-| `main-neon` | Antigravity / `Gemini 4 Neon` | 메인 오케스트레이터. 목표 조율, 제안서 작성, 일반 설계, 중간 난이도 구현 |
-| `blocker-astra` | Codex / `gpt-6.3-astra` | **막혔을 때**, 근본 원인 분석(RCA), 최고 난이도 설계·디버깅 |
-| `medium-sol` | Codex / `gpt-6.2-sol` | 중간 난이도 코드 구현, 리팩토링, 테스트 작성, 독립 코드 리뷰 |
-| `fast-hydrogen` | Antigravity / `Gemini 4 Hydrogen` | 간단한 코드 구현, 보일러플레이트, 문서 정리, 일간 브리핑 |
-| `fast-terra` | Codex / `gpt-6.1-terra` | 간단한 코드 수정, 유틸 스크립트, 소규모 테스트 수정 |
-| `local-quick` | OpenCode / `Qwen3.8-27B-Uncensored` (로컬) | 아주 단순한 작업(포맷팅, 인박스 분류, 오타 정리, 단순 요약, 로컬 전용 처리) |
+| `main-neon` | Antigravity / `Gemini 4 Neon` (High) | 메인 비서 · 오케스트레이터. 목표 조율, 제안서/설계, 작업 분해, 난이도별 위임, 최종 검수 |
+| `worker-neon` | Antigravity / `Orchestrator (Neon)` | 일상~중간 난이도 멀티파일 구현·리팩토링·버그 수정 주력 워커 (Neon 계획 + Hydrogen 실행) |
+| `blocker-astra` | Codex / `gpt-6.3-astra` (High) | **막혔을 때**, 근본 원인 분석(RCA), 최고 난이도 설계·디버깅 (**272K 컨텍스트 엄격 관리**) |
+| `worker-opus` | Antigravity / `Claude Opus 5.5` (Medium) | 고난도 아키텍처·정교한 리팩토링·제안서/논문 심층 분석·제3 패밀리 교차 검증 |
+| `medium-sol` | Codex / `gpt-6.2-sol` (Medium) | 중간 난이도 기능 구현, 테스트 작성, Codex 계열 독립 코드 리뷰 |
+| `fast-sonnet` | Antigravity / `Claude Sonnet 5.5` (High) | UI/프론트엔드, 인터랙티브 시각화(HTML/SVG), 깔끔한 중소규모 수정·문서 작성 |
+| `fast-hydrogen` | Antigravity / `Gemini 4 Hydrogen` (High) | 간단한 구현, 보일러플레이트, 일간 브리핑, **대량 코드/로그 사전 탐색·압축 요약** |
+| `fast-terra` | Codex / `gpt-6.1-terra` (High) | 간단한 코드 수정, 유틸 스크립트, 소규모 테스트 수정 |
+| `local-quick` | OpenCode / `qwen3.8-27b-uncensored` (로컬) | 아주 단순한 작업(포맷팅, 인박스 분류, 오타 정리, 단순 요약, 로컬 전용 처리, 비용 0) |
 
-### 막힘 / 고난도 에스컬레이션 규칙
-- **문제가 막히거나 루프에 빠졌을 때**: `/paseo-advisor --profile blocker-astra`로 독립 진단을 받는다.
-- **가장 어려운 설계·아키텍처·원인 불명 장애**: `/paseo-committee`로 `main-neon` + `blocker-astra` 병렬 분석 후 합의한다.
-- **병렬 구현이 많을 때**: 코드 레포에서는 반드시 `New worktree`로 격리하고, 단순 티켓은 `fast-hydrogen`/`fast-terra`, 중간 티켓은 `medium-sol`, 핵심/고난도 티켓은 `main-neon`/`blocker-astra`에 분배한다.
+### 막힘 / 고난도 에스컬레이션 & Astra 272K 컨텍스트 관리 규칙
+- **Astra 272K 절벽 방어**: `gpt-6.3-astra`는 입력 컨텍스트가 **272K(272,000) 토큰**을 넘으면 해당 요청 전체에 장문 배수(입력 2× · 출력 1.5×)가 적용된다.
+  1. `blocker-astra`에 파일 전문이나 대량 로그를 붙여 넣지 말고, **먼저 `fast-hydrogen` / `worker-neon`이 탐색·압축한 핵심 원인 가설 + 파일 경로·라인 범위 + 마지막 30줄 에러만** 넘긴다.
+  2. `blocker-astra`는 상주 세션으로 끌지 말고 **1개 문제 해결 후 즉시 아카이브**한다. 작업이 길어지면 컨텍스트가 200K를 넘기기 전에 `/paseo-handoff`로 요약 넘겨 새 세션을 연다.
+- **막혔을 때**: `/paseo-advisor --profile blocker-astra` 또는 `/paseo-advisor --profile worker-opus`로 다른 모델 패밀리의 독립 진단을 받는다.
+- **가장 어려운 설계·장애**: `/paseo-committee`로 서로 다른 패밀리(`blocker-astra` + `worker-opus` 또는 `main-neon`) 2인이 병렬 분석·합의한다.
+- **병렬 구현**: 코드 레포에서는 반드시 `New worktree`로 격리해 `worker-neon` / `medium-sol` / `fast-sonnet` / `fast-hydrogen` / `fast-terra`에 분배한다.
+
+### 새 모델 출시 시 교체 절차 (Model Upgrade Playbook)
+문서와 워크플로우는 모델명이 아니라 **역할 프로필 이름**을 참조하므로, 새 모델이 나와도 아래 순서만 밟으면 전체 시스템이 일괄 업그레이드된다.
+1. **CLI 업데이트**: `agy` / `codex` / `opencode` 최신화
+2. **Paseo 카탈로그 갱신**: Paseo 앱 `Settings → Providers → <provider> → Refresh`
+3. **Paseo Agent Profiles 모델 ID 교체**: `Settings → Host → Agent profiles`에서 해당 슬롯의 모델 ID만 교체 (이름·`notes`·`systemPrompt` 유지) → `paseo reload`
+4. **로컬 LLM 교체 시**: 맥미니 + 맥북 에어에서 `ollama pull <신규모델>` 후 `~/hq/infra/litellm/config.yaml`의 `litellm_params.model` 한 줄만 변경 (외부 별칭 유지)
+5. **`Ah` 논문 서재**: `git pull` 후 필요 시 `/status/jobs`에서 전역 모델 확인
 
 ---
 
