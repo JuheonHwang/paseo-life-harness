@@ -63,7 +63,10 @@ start_ollama() {
   nohup "$OLLAMA_BIN" serve >> "$LOG_FILE" 2>&1 &
 
   echo $! > "$PID_FILE"
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Started Ollama worker on ${my_ts_ip}:11434 (PID $!)" >> "$LOG_FILE"
+  local ollama_pid="$!"
+  # Prevent system sleep on AC power while allowing display sleep; auto-exits when ollama stops
+  nohup /usr/bin/caffeinate -s -w "$ollama_pid" >/dev/null 2>&1 </dev/null &
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Started Ollama worker on ${my_ts_ip}:11434 (PID ${ollama_pid}) with caffeinate -s" >> "$LOG_FILE"
 }
 
 stop_ollama() {
