@@ -1,0 +1,36 @@
+# LiteLLM Proxy Example — Mac mini (Always-on) + MacBook Air (Home Auto-Join)
+# Copy to config.yaml (gitignored) and replace <MACBOOK_TAILSCALE_IP> with your laptop's Tailscale IP.
+
+model_list:
+  # Primary: Always-on host (e.g., Mac mini 32GB)
+  - model_name: qwen3.8-27b-uncensored
+    litellm_params:
+      model: ollama_chat/orcarouter/Qwen3.8-27B-Uncensored:latest
+      api_base: http://127.0.0.1:11434
+      extra_body:
+        options:
+          num_ctx: 32768
+    model_info:
+      id: primary-qwen38-27b
+
+  # Secondary: Portable MacBook Air (32GB, joins automatically when at home on AC power)
+  - model_name: qwen3.8-27b-uncensored
+    litellm_params:
+      model: ollama_chat/orcarouter/Qwen3.8-27B-Uncensored:latest
+      api_base: http://<MACBOOK_TAILSCALE_IP>:11434
+      extra_body:
+        options:
+          num_ctx: 32768
+    model_info:
+      id: secondary-qwen38-27b
+
+router_settings:
+  routing_strategy: least-busy
+  num_retries: 2
+  timeout: 180
+  allowed_fails: 1
+  cooldown_time: 30
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 180

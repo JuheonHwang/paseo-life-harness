@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+*.local
+*.key
+secrets/
+logs/
+tmp/
+infra/litellm/config.yaml

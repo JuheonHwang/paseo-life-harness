@@ -1,0 +1,75 @@
+# HQ — Personal Assistant Control Tower (AGENTS.md)
+
+이 저장소는 업무, 개인 프로젝트, 논문 서재(`~/ah`), 아이디어, 그리고 연간·분기·월간·주간·일간 목표를 한곳에서 조율하는 개인 비서 본부다.
+모든 에이전트(`agy`, `codex`, `opencode` 등)는 이 문서를 최우선 규칙으로 따른다.
+
+---
+
+## 1. 전체 워크스페이스 지도
+
+| 영역 | 경로 | 성격 & 결 |
+|---|---|---|
+| **컨트롤 타워 (HQ)** | `~/hq` | 목표 계층(연/분기/월/주/일), 전체 대시보드, 아이디어 인박스, 크로스 영역 조율 |
+| **업무 허브** | `~/work-hub` | 개발 제안서(`proposals/`), 의사결정 기록(ADR), 주간 보고. 정밀한 범위·리스크·산출물 중심 |
+| **개인 프로젝트 허브** | `~/personal-hub` | 아이디어 씨앗, 경량 원페이저(`brief.md`), 빠른 PoC·MVP·실험 로그 중심 |
+| **논문 서재 (Ah)** | `~/ah` | `lhs-v/Ah` 기반 Paper Observatory. 수집·노트·앵커·인용계보 관리 (MCP 연동) |
+
+---
+
+## 2. 핵심 운영 원칙
+
+1. **문서로 시작한다 (Doc-First)**
+   - 업무나 개인 프로젝트를 시작할 때는 바로 코딩/실행하지 않고 먼저 착수 문서를 만든다.
+   - 업무: `~/work-hub/templates/dev-proposal.md` → `~/work-hub/proposals/YYYY-MM-DD-<slug>.md`
+   - 개인 프로젝트: `~/personal-hub/templates/project-brief.md` → `~/personal-hub/projects/<slug>/brief.md`
+2. **날짜는 절대 날짜로 적는다**
+   - "어제·최근·다음 주" 대신 `2026-12-17`, `2026-W51`처럼 절대 날짜/주차를 사용한다.
+3. **한 사실은 한 자리에**
+   - 논문 원문·노트는 `Ah`에 두고, `hq`나 `work-hub`에는 링크와 적용 인사이트만 남긴다.
+   - 코드 상세는 각 코드 레포에 두고, 허브에는 제안서·목표·상태 요약만 남긴다.
+4. **대시보드 최신화**
+   - 새 과제를 시작·보류·완료하면 `DASHBOARD.md`의 Active 목록을 갱신한다.
+5. **비밀 정보 보호**
+   - 토큰, API 키, 비밀번호, 회사 기밀 원문은 커밋하지 않는다.
+
+---
+
+## 3. 모델 라우팅 & Paseo 위임 규칙
+
+서브에이전트를 띄울 때는 반드시 Paseo `list_profiles`를 먼저 확인하고, 작업 난이도와 성격에 따라 아래 프로필로 위임한다.
+
+| 프로필 | 프로바이더 / 모델 | 사용 기준 |
+|---|---|---|
+| `main-neon` | Antigravity / `Gemini 4 Neon` | 메인 오케스트레이터. 목표 조율, 제안서 작성, 일반 설계, 중간 난이도 구현 |
+| `blocker-astra` | Codex / `gpt-6.3-astra` | **막혔을 때**, 근본 원인 분석(RCA), 최고 난이도 설계·디버깅 |
+| `medium-sol` | Codex / `gpt-6.2-sol` | 중간 난이도 코드 구현, 리팩토링, 테스트 작성, 독립 코드 리뷰 |
+| `fast-hydrogen` | Antigravity / `Gemini 4 Hydrogen` | 간단한 코드 구현, 보일러플레이트, 문서 정리, 일간 브리핑 |
+| `fast-terra` | Codex / `gpt-6.1-terra` | 간단한 코드 수정, 유틸 스크립트, 소규모 테스트 수정 |
+| `local-quick` | OpenCode / `Qwen3.8-27B-Uncensored` (로컬) | 아주 단순한 작업(포맷팅, 인박스 분류, 오타 정리, 단순 요약, 로컬 전용 처리) |
+
+### 막힘 / 고난도 에스컬레이션 규칙
+- **문제가 막히거나 루프에 빠졌을 때**: `/paseo-advisor --profile blocker-astra`로 독립 진단을 받는다.
+- **가장 어려운 설계·아키텍처·원인 불명 장애**: `/paseo-committee`로 `main-neon` + `blocker-astra` 병렬 분석 후 합의한다.
+- **병렬 구현이 많을 때**: 코드 레포에서는 반드시 `New worktree`로 격리하고, 단순 티켓은 `fast-hydrogen`/`fast-terra`, 중간 티켓은 `medium-sol`, 핵심/고난도 티켓은 `main-neon`/`blocker-astra`에 분배한다.
+
+---
+
+## 4. 코딩 워크플로우 (`mattskill` + `p-stack`)
+
+코드 레포에서 구현할 때는 아래 2단계를 기본 파이프라인으로 따른다.
+
+1. **설계 & 분해 (`mattskill` — `mattpocock/skills`)**
+   - `/grill-me` 또는 `/grill-with-docs`로 제안서의 모호한 부분을 먼저 검증
+   - 필요 시 `/domain-modeling` → `/to-spec` → `/to-tickets`로 작업 분해
+2. **구현 & 검증 (`p-stack`)**
+   - `/poteto-mode` 원칙 준수: 목표 재진술 → 버그 선재현 → TDD → `/unslop`(불필요한 변경 정리) → 실행/테스트 증거 보고
+
+---
+
+## 5. 목표 조율 루틴 (일간 · 주간 · 월간 · 분기 · 연간)
+
+- **일간 (`goals/daily/YYYY-MM-DD.md`)**: 주간 목표와 `DASHBOARD.md`를 보고 오늘의 Top 3와 시간 배분을 잡는다.
+- **주간 (`goals/weekly/YYYY-Www.md`)**: 지난 주 완료/미완료 점검 + `Ah` MCP로 이번 주 읽은 논문 요약 + 다음 주 우선순위 확정.
+- **월간 (`goals/monthly/YYYY-MM.md`)**: 분기 OKR 대비 진척률 점검, 병목 제거, 보류/중단 결정.
+- **분기 (`goals/quarterly/YYYY-Qq.md`)**: 영역별(업무/개인/학습·논문) 3~5개 핵심 결과(KR) 설정.
+- **연간 (`goals/annual/YYYY.md`)**: 올해의 북극성 목표와 원칙 유지.
