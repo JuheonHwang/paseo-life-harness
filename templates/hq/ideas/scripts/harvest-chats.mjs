@@ -130,16 +130,16 @@ function collectAhNotes(sinceIso) {
 
   const safeSince = sinceIso.replace(/'/g, "");
   const capSql = `SELECT coalesce(json_agg(row_to_json(t)), '[]'::json) FROM (
-    SELECT pc.created_at, pc.topic, pc.why, p.title, p.id AS paper_id
+    SELECT pc.captured_at, pc.topic, pc.why, p.title, p.id AS paper_id
     FROM paper_captures pc LEFT JOIN papers p ON p.id = pc.paper_id
-    WHERE pc.created_at >= '${safeSince}'::timestamp
-    ORDER BY pc.created_at DESC LIMIT 30
+    WHERE pc.undone_at IS NULL AND pc.captured_at >= '${safeSince}'::timestamp
+    ORDER BY pc.captured_at DESC LIMIT 30
   ) t;`;
 
   const hlSql = `SELECT coalesce(json_agg(row_to_json(t)), '[]'::json) FROM (
-    SELECT h.created_at, h.note, h.quote, p.title, p.id AS paper_id
+    SELECT h.created_at, h.comment, h.selected_text, p.title, p.id AS paper_id
     FROM highlights h LEFT JOIN papers p ON p.id = h.paper_id
-    WHERE h.created_at >= '${safeSince}'::timestamp AND coalesce(trim(h.note), '') <> ''
+    WHERE h.created_at >= '${safeSince}'::timestamp AND coalesce(trim(h.comment), '') <> ''
     ORDER BY h.created_at DESC LIMIT 30
   ) t;`;
 
