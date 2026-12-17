@@ -94,7 +94,20 @@
 
 ---
 
-## 6. 목표 조율 루틴 (일간 · 주간 · 월간 · 분기 · 연간)
+## 6. 아이디어 뱅크 (줄기와 가지 — `~/hq/ideas/`)
+
+`ah`, `hq`, `work-hub`, `personal-hub` 대화에서 떠오르는 아이디어가 흘러가지 않도록 **줄기(`ideas/threads/<slug>.md`)와 가지(Branch Tree)** 구조로 관리한다.
+
+1. **실시간 기록**: 어떤 허브에서든 대화 중 유용한 아이디어·가설·확장 발상이 나오면(또는 사용자가 기록을 요청하면) 기존 `~/hq/ideas/threads/*.md` 중 관련 줄기에 새 가지(`← IDEA-xxx`)로 이어 붙이고 Mermaid 계보도와 `ideas/INDEX.md`를 갱신한다. 완전히 새 주제면 `TEMPLATE-thread.md`로 새 줄기를 만든다.
+2. **자동 수확 (`hq-idea-bank-harvest`, 매일 22:30)**:
+   - `node ~/hq/ideas/scripts/harvest-chats.mjs`로 4개 허브의 신규 Paseo 채팅, `Ah`의 새 `paper_captures`·`highlights`, `inbox/README.md`를 수집한다.
+   - 단순 명령·에러 로그 잡담은 제외하고 **다시 볼 가치가 있는 아이디어·질문·파생 발상**만 선별해 기존 줄기에 가지로 연결하거나 새 줄기를 생성한다.
+   - 정리 후 `node ~/hq/ideas/scripts/harvest-chats.mjs --advance`로 커서를 갱신하고 커밋한다.
+3. **승격**: 아이디어가 실행 단계로 익으면 `work-hub/proposals/` 또는 `personal-hub/projects/`(또는 `kanban` 티켓)로 승격하고 해당 노드 상태를 `promoted`로 표시 + 링크를 남긴다.
+
+---
+
+## 7. 목표 조율 루틴 (일간 · 주간 · 월간 · 분기 · 연간)
 
 - **일간 (`goals/daily/YYYY-MM-DD.md`)**: 주간 목표와 `DASHBOARD.md`를 보고 오늘의 Top 3와 시간 배분을 잡는다.
 - **주간 (`goals/weekly/YYYY-Www.md`)**: 지난 주 완료/미완료 점검 + `Ah` MCP로 이번 주 읽은 논문 요약 + 다음 주 우선순위 확정.
