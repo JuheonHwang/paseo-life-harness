@@ -4,6 +4,8 @@
 
 set -euo pipefail
 
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+
 : "${MACMINI_TS_IP:?Usage: MACMINI_TS_IP=100.x.x.x zsh setup-macbook-air.sh}"
 
 MODEL="${MODEL:-orcarouter/Qwen3.8-27B-Uncensored:latest}"

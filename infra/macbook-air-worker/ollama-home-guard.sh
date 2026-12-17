@@ -9,7 +9,11 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 MACMINI_TS_IP="${MACMINI_TS_IP:?Set MACMINI_TS_IP to your always-on host Tailscale IP}"
-TAILSCALE_BIN="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+if [[ -x "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ]]; then
+  TAILSCALE_BIN="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+else
+  TAILSCALE_BIN="$(command -v tailscale || true)"
+fi
 OLLAMA_BIN="$(command -v ollama || echo /opt/homebrew/bin/ollama)"
 PID_FILE="$HOME/.local/state/ollama-home-guard.pid"
 LOG_FILE="$HOME/.local/state/ollama-home-guard.log"
