@@ -1,12 +1,14 @@
-# Journal & Self-Reflection (`~/hq/journal/`)
+# 회복 저널
 
-이 폴더는 Paseo 4개 허브(`hq`, `work-hub`, `personal-hub`, `ah`)의 대화와 일간 기록을 바탕으로 **하루 일기**, **주말·월말·연말 나에 대한 요약 보고서**, 그리고 **나만의 감정 회복 플레이북**을 축적하는 비공개 공간이다.
+회복 행동 하나를 시도하고, 직접 관찰한 변화를 다음 저널에 남긴다. 실제 효과는 [회복 플레이북](recovery-playbook.md)에 쌓는다.
 
-> **프라이버시 원칙**: 이 폴더의 실제 일기·감정 기록은 **Private `hq` 저장소에만 보관**하며, 공개 레포(`paseo-life-harness`)에는 빈 템플릿만 반영한다.
+| 주기 (Asia/Seoul) | 기록 위치 | 일정 이름 |
+| --- | --- | --- |
+| 매일 22:00 | `daily/YYYY-MM-DD.md` | `hq-daily-journal` |
+| 일요일 20:00 | `weekly/YYYY-Www.md` | `hq-weekly-review` |
+| 매월 28일 20:00 | `monthly/YYYY-MM.md` | `hq-monthly-review` |
+| 매년 12월 29일 20:00 | `yearly/YYYY.md` | `hq-yearly-review` |
 
-## 구조
-- `daily/YYYY-MM-DD.md` — 매일 22:00 자동 초안 (오늘 있었던 일 · 에너지/감정 신호 · 잘한 점 · 회복 한 줄)
-- `weekly/YYYY-Www.md` — 매주 일요일 20:00 (이번 주 요약 + 나에 대한 관찰 + 다음 주 계획 리마인드)
-- `monthly/YYYY-MM.md` — 매월 28일 20:00 (한 달간의 나 요약 보고서 + 감정/에너지 패턴 + 회복 방법 업데이트)
-- `yearly/YYYY.md` — 매년 12월 29일 20:00 (한 해의 나 총결산 리포트 + 성장 궤적 + 내년 북극성)
-- [recovery-playbook.md](recovery-playbook.md) — 상태별(번아웃·막힘·불안·과부하) 나만의 감정 회복 방법 (실제 효과 있었던 것만 계속 진화)
+[일간 양식](templates/daily-journal.md)과 [리뷰 양식](templates/self-report.md)을 사용한다. 월간·연간 리뷰는 실행 시점까지의 기록을 다룬다. 기록이 비어 있으면 짧게 현재 상태와 해 볼 행동을 묻는다.
+
+예약 실행 시 Paseo에 설정한 모델이 관련 HQ 기록을 처리한다. 원격 provider를 사용하면 해당 서비스로 읽은 내용이 전달될 수 있다. 로컬 처리가 필요하면 로컬 모델로 연결된 provider를 선택한다. 작성 결과와 출처는 비공개 HQ에 보관한다.

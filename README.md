@@ -55,3 +55,19 @@ npx skills@latest add PickleBoxer/pstack -g --skill '*' -y
 ```
 
 See [infra/litellm/config.example.yaml](infra/litellm/config.example.yaml) and [infra/macbook-air-worker/setup-macbook-air.sh](infra/macbook-air-worker/setup-macbook-air.sh) for local LLM cluster setup.
+
+## HQ recovery routine
+
+Try one small break, then note what changed. For example, “I took a ten-minute walk after getting stuck. I came back ready to try a different approach.” The next review uses your observations to build a personal playbook.
+
+Tried the installer? [Share feedback](https://github.com/JuheonHwang/paseo-life-harness/issues/new) with your OS, Paseo version and the step that worked or failed. Please omit journal entries, paths and raw logs.
+
+Preview the files and schedules for an existing private HQ. The preview makes zero Paseo calls and writes zero files.
+
+```sh
+sh scripts/install-recovery-routine.sh
+```
+
+Install with `sh scripts/install-recovery-routine.sh --apply`. Use `--hq PATH` for a private HQ outside `~/hq` and `--provider PROVIDER[/MODEL]` to select a model. Apply requires the Paseo CLI, a reachable local daemon, and `jq`. The installer adds missing journal files and skips exact schedule names, including paused schedules. If interrupted after creating some schedules, rerun to add the missing ones.
+
+The scheduled model reads relevant private HQ notes when each routine runs. Paseo uses its default model unless you pass `--provider`. A hosted provider can receive the notes it processes. Select a provider configured for local inference if the notes must stay on your machine. The routine writes within private HQ and keeps record contents out of notifications and public repositories. See the [journal template](templates/hq/journal/README.md) for the four Asia/Seoul schedules.
